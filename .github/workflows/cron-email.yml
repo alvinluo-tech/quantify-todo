@@ -2,8 +2,8 @@ name: Email Notifications Cron
 
 on:
   schedule:
-    # 每分钟运行一次
-    - cron: '* * * * *'
+    # 每5分钟运行一次（推荐：平衡及时性和资源消耗）
+    - cron: '*/5 * * * *'
   workflow_dispatch: # 允许手动运行
 
 jobs:
