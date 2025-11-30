@@ -4,6 +4,7 @@ import { useTransition, useOptimistic } from 'react';
 import { Task } from '@/lib/supabase/types';
 import { TodaysFocus } from './todays-focus';
 import { updateTask, updateTaskProgress, deleteTask } from '@/lib/actions/task-actions';
+import { useRealtimeTasks } from '@/lib/hooks/use-realtime-tasks';
 
 interface TodaysFocusClientProps {
   initialTasks: Task[];
@@ -12,9 +13,12 @@ interface TodaysFocusClientProps {
 export function TodaysFocusClient({ initialTasks }: TodaysFocusClientProps) {
   const [isPending, startTransition] = useTransition();
   
+  // 实时同步任务数据
+  const realtimeTasks = useRealtimeTasks(initialTasks);
+  
   // 乐观更新状态管理
   const [optimisticTasks, updateOptimisticTasks] = useOptimistic(
-    initialTasks,
+    realtimeTasks,
     (state, { action, taskId, data }: { action: 'update' | 'delete'; taskId: string; data?: Partial<Task> }) => {
       if (action === 'delete') {
         return state.filter(t => t.id !== taskId && t.parent_id !== taskId);
