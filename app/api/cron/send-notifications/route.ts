@@ -53,9 +53,12 @@ export async function GET(request: NextRequest) {
         if (userError || !data.user || !data.user.email) continue;
         
         const user = data.user;
+        const email = user.email;
+        
+        // TypeScript 类型守卫
+        if (!email) continue;
 
         const displayName = user.user_metadata?.display_name || 'User';
-        const email = user.email;
 
         // 检查是否需要发送晨间计划
         if (pref.morning_planner_notification && pref.morning_planner_time) {
