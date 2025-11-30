@@ -110,11 +110,11 @@ export function ProfileClient({ user }: ProfileClientProps) {
   };
   
   return (
-    <div className="container max-w-5xl mx-auto py-8 px-4">
+    <div className="container max-w-5xl mx-auto py-4 sm:py-6 lg:py-8 px-3 sm:px-4">
       {/* 页面标题 */}
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold mb-2">个人中心</h1>
-        <p className="text-gray-600 dark:text-gray-400">管理你的账户设置和偏好</p>
+      <div className="mb-6 sm:mb-8">
+        <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold mb-2">个人中心</h1>
+        <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400">管理你的账户设置和偏好</p>
       </div>
       
       {/* 消息提示 */}
@@ -127,22 +127,22 @@ export function ProfileClient({ user }: ProfileClientProps) {
       )}
       
       {/* 用户资料卡片 */}
-      <Card className="mb-6 bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-950 dark:to-indigo-950 border-blue-200 dark:border-blue-800">
-        <CardContent className="pt-6">
-          <div className="flex items-center gap-6">
-            <Avatar className="h-24 w-24 border-4 border-white dark:border-gray-800 shadow-lg">
+      <Card className="mb-4 sm:mb-6 bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-950 dark:to-indigo-950 border-blue-200 dark:border-blue-800">
+        <CardContent className="pt-4 sm:pt-6">
+          <div className="flex items-center gap-3 sm:gap-4 lg:gap-6">
+            <Avatar className="h-16 w-16 sm:h-20 sm:w-20 lg:h-24 lg:w-24 border-2 sm:border-4 border-white dark:border-gray-800 shadow-lg">
               <AvatarImage src={user.user_metadata?.avatar_url} />
               <AvatarFallback className="bg-gradient-to-br from-blue-500 to-indigo-600 text-white text-2xl font-bold">
                 {getInitials(displayName)}
               </AvatarFallback>
             </Avatar>
             <div className="flex-1">
-              <h2 className="text-2xl font-bold mb-1">{displayName || '未设置姓名'}</h2>
-              <p className="text-gray-600 dark:text-gray-400 flex items-center gap-2">
-                <Mail size={16} />
+              <h2 className="text-lg sm:text-xl lg:text-2xl font-bold mb-1">{displayName || '未设置姓名'}</h2>
+              <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 flex items-center gap-1.5 sm:gap-2">
+                <Mail size={14} className="sm:w-4 sm:h-4" />
                 {email}
               </p>
-              <div className="flex gap-2 mt-3">
+              <div className="flex gap-2 mt-2 sm:mt-3">
                 <Button variant="outline" size="sm" className="bg-white dark:bg-gray-800">
                   更换头像
                 </Button>

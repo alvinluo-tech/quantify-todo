@@ -94,15 +94,15 @@ export function TaskFormDialog({ task, parentId, open, onClose }: TaskFormDialog
   
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="max-w-[95vw] sm:max-w-xl lg:max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>{task ? 'Edit Task' : 'Create New Task'}</DialogTitle>
+          <DialogTitle className="text-lg sm:text-xl">{task ? 'Edit Task' : 'Create New Task'}</DialogTitle>
           <DialogDescription>
             {parentId ? 'Add a subtask to break down this project.' : 'Add a new task to your list.'}
           </DialogDescription>
         </DialogHeader>
         
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4">
           {/* Title */}
           <div className="space-y-2">
             <Label htmlFor="title">Title *</Label>
@@ -147,7 +147,7 @@ export function TaskFormDialog({ task, parentId, open, onClose }: TaskFormDialog
             </Select>
           </div>
           
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             {/* Energy Level */}
             <div className="space-y-2">
               <Label htmlFor="energy">Energy Level</Label>
@@ -181,7 +181,7 @@ export function TaskFormDialog({ task, parentId, open, onClose }: TaskFormDialog
             </div>
           </div>
           
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             {/* Start Date */}
             <div className="space-y-2">
               <Label htmlFor="start_date">Start Date</Label>

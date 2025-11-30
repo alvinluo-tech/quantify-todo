@@ -111,10 +111,10 @@ export function MorningPlanner({ open, onClose, tasks }: MorningPlannerProps) {
   
   return (
     <Dialog open={open} onOpenChange={(isOpen) => { if (!isOpen) handleClose(); }}>
-      <DialogContent className="max-w-6xl h-[85vh] flex flex-col">
+      <DialogContent className="max-w-[95vw] sm:max-w-4xl lg:max-w-6xl h-[90vh] sm:h-[85vh] flex flex-col backdrop-blur-sm">
         <DialogHeader className="flex-shrink-0">
-          <DialogTitle className="text-2xl">Morning Planner</DialogTitle>
-          <DialogDescription>
+          <DialogTitle className="text-lg sm:text-xl lg:text-2xl font-bold">Morning Planner</DialogTitle>
+          <DialogDescription className="text-sm sm:text-base">
             Drag tasks from your backlog to plan your day. Focus on what truly matters.
           </DialogDescription>
         </DialogHeader>
@@ -124,21 +124,22 @@ export function MorningPlanner({ open, onClose, tasks }: MorningPlannerProps) {
           onDragStart={handleDragStart}
           onDragEnd={handleDragEnd}
         >
-          <div className="grid grid-cols-2 gap-6 flex-1 min-h-0">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4 lg:gap-6 flex-1 min-h-0">
             {/* Backlog */}
-            <Card className="flex flex-col overflow-hidden">
-              <CardHeader className="flex-shrink-0">
-                <CardTitle>Backlog ({backlog.length})</CardTitle>
+            <Card className="flex flex-col overflow-hidden border-gray-200 dark:border-gray-800">
+              <CardHeader className="flex-shrink-0 border-b border-gray-100 dark:border-gray-800">
+                <CardTitle className="text-base sm:text-lg font-semibold">Backlog ({backlog.length})</CardTitle>
               </CardHeader>
-              <CardContent className="flex-1 overflow-y-auto">
+              <CardContent className="flex-1 overflow-y-auto p-4">
                 <DroppableContainer id="backlog">
                   <div className="space-y-2 pb-4">
                     {backlog.map(task => (
                       <DraggableTaskCard key={task.id} task={task} />
                     ))}
                     {backlog.length === 0 && (
-                      <div className="rounded-lg border-2 border-dashed p-8 text-center text-gray-500">
-                        All tasks planned!
+                      <div className="rounded-lg border-2 border-dashed border-gray-200 dark:border-gray-700 p-8 text-center">
+                        <div className="text-3xl mb-2">✅</div>
+                        <p className="text-sm text-gray-500 dark:text-gray-400 font-medium">All tasks planned!</p>
                       </div>
                     )}
                   </div>
@@ -147,21 +148,27 @@ export function MorningPlanner({ open, onClose, tasks }: MorningPlannerProps) {
             </Card>
             
             {/* Today's Plan */}
-            <Card className="flex flex-col overflow-hidden bg-blue-50 dark:bg-blue-950">
-              <CardHeader className="flex-shrink-0">
-                <CardTitle className="text-blue-600 dark:text-blue-400">
+            <Card className="flex flex-col overflow-hidden bg-blue-50/30 dark:bg-blue-950/30 border-blue-200 dark:border-blue-800">
+              <CardHeader className="flex-shrink-0 border-b border-blue-100 dark:border-blue-900">
+                <CardTitle className="text-base sm:text-lg font-semibold text-blue-700 dark:text-blue-300">
                   Today's Plan ({todaysPlan.length})
                 </CardTitle>
               </CardHeader>
-              <CardContent className="flex-1 overflow-y-auto">
+              <CardContent className="flex-1 overflow-y-auto p-4">
                 <DroppableContainer id="today">
                   <div className="space-y-2 pb-4">
                     {todaysPlan.map(task => (
                       <DraggableTaskCard key={task.id} task={task} />
                     ))}
                     {todaysPlan.length === 0 && (
-                      <div className="rounded-lg border-2 border-dashed border-blue-300 dark:border-blue-700 p-8 text-center text-blue-600 dark:text-blue-400">
-                        Drag tasks here to plan your day
+                      <div className="rounded-lg border-2 border-dashed border-blue-300 dark:border-blue-700 p-12 text-center">
+                        <div className="flex flex-col items-center gap-3">
+                          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" className="text-blue-400 dark:text-blue-500">
+                            <path d="M9 3H15M9 21H15M3 9V15M21 9V15M7 3L3 7M17 3L21 7M7 21L3 17M17 21L21 17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                          </svg>
+                          <p className="text-sm font-semibold text-blue-600 dark:text-blue-400">Drag tasks here</p>
+                          <p className="text-xs text-blue-500 dark:text-blue-500">Plan your focused work for today</p>
+                        </div>
                       </div>
                     )}
                   </div>

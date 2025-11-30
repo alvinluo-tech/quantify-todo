@@ -88,26 +88,30 @@ export function TaskListClient({ initialTasks }: TaskListClientProps) {
   
   return (
     <>
-      <div className="space-y-4">
-        <div className="flex items-center justify-between">
-          <h2 className="text-2xl font-bold">All Tasks</h2>
-          <Button onClick={() => openModal('taskForm')} disabled={isPending}>
-            <Plus size={20} className="mr-2" />
-            New Task
+      <div className="space-y-4 sm:space-y-6">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
+          <div>
+            <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-50">All Tasks</h2>
+            <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">Manage and organize all your tasks</p>
+          </div>
+          <Button onClick={() => openModal('taskForm')} disabled={isPending} size="default" className="sm:size-lg w-full sm:w-auto">
+            <Plus size={18} className="sm:w-5 sm:h-5" />
+            <span className="hidden xs:inline">New Task</span>
+            <span className="xs:hidden">New</span>
           </Button>
         </div>
         
-        <div className="space-y-3">
+        <div className="space-y-2">
           {taskTree.length === 0 ? (
-            <Card className="p-12 text-center">
-              <div className="mx-auto max-w-md space-y-4">
-                <div className="text-6xl">📝</div>
-                <h3 className="text-xl font-semibold">No tasks yet!</h3>
-                <p className="text-gray-600 dark:text-gray-400">
+            <Card className="p-8 sm:p-12 lg:p-16 text-center border border-gray-200 dark:border-gray-800">
+              <div className="mx-auto max-w-md space-y-3 sm:space-y-4 lg:space-y-5">
+                <div className="text-5xl sm:text-6xl lg:text-7xl">📝</div>
+                <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-gray-900 dark:text-gray-50">No tasks yet!</h3>
+                <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
                   Create your first task to start tracking your progress and achieving your goals.
                 </p>
-                <Button onClick={() => openModal('taskForm')} size="lg">
-                  <Plus size={20} className="mr-2" />
+                <Button onClick={() => openModal('taskForm')} size="default" className="sm:size-lg mt-4">
+                  <Plus size={18} className="sm:w-5 sm:h-5" />
                   Create Your First Task
                 </Button>
               </div>

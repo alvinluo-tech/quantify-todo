@@ -52,11 +52,11 @@ export function ActivityHeatmap({ tasks }: ActivityHeatmapProps) {
   
   const getColor = (value: number) => {
     const intensity = value / maxActivity;
-    if (intensity === 0) return '#e5e7eb';
-    if (intensity < 0.25) return '#93c5fd';
-    if (intensity < 0.5) return '#60a5fa';
-    if (intensity < 0.75) return '#3b82f6';
-    return '#1d4ed8';
+    if (intensity === 0) return '#f3f4f6';
+    if (intensity < 0.25) return '#dbeafe';
+    if (intensity < 0.5) return '#93c5fd';
+    if (intensity < 0.75) return '#60a5fa';
+    return '#3b82f6';
   };
   
   return (
@@ -67,32 +67,37 @@ export function ActivityHeatmap({ tasks }: ActivityHeatmapProps) {
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={300}>
-          <BarChart data={heatmapData}>
-            <CartesianGrid strokeDasharray="3 3" />
+          <BarChart data={heatmapData} barGap={2}>
+            <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" vertical={false} />
             <XAxis 
               dataKey="date" 
               angle={-45}
               textAnchor="end"
               height={80}
               interval={2}
+              tick={{ fill: '#6b7280', fontSize: 12 }}
+              axisLine={{ stroke: '#e5e7eb' }}
             />
-            <YAxis />
+            <YAxis 
+              tick={{ fill: '#6b7280', fontSize: 12 }}
+              axisLine={{ stroke: '#e5e7eb' }}
+            />
             <Tooltip 
               content={({ active, payload }) => {
                 if (active && payload && payload.length) {
                   const data = payload[0].payload;
                   return (
-                    <div className="rounded-lg border bg-white p-3 shadow-lg dark:bg-gray-800">
-                      <p className="font-semibold">{data.date}</p>
-                      <p className="text-sm">Completed: {data.completedTasks} tasks</p>
-                      <p className="text-sm">Time: {data.hoursLogged}h logged</p>
+                    <div className="rounded-lg border border-gray-200 bg-white p-3 shadow-xl dark:bg-gray-900 dark:border-gray-700">
+                      <p className="font-semibold text-gray-900 dark:text-gray-50 mb-1">{data.date}</p>
+                      <p className="text-sm text-gray-600 dark:text-gray-400">Completed: {data.completedTasks} tasks</p>
+                      <p className="text-sm text-gray-600 dark:text-gray-400">Time: {data.hoursLogged}h logged</p>
                     </div>
                   );
                 }
                 return null;
               }}
             />
-            <Bar dataKey="activity" radius={[4, 4, 0, 0]}>
+            <Bar dataKey="activity" radius={[8, 8, 0, 0]} maxBarSize={40}>
               {heatmapData.map((entry, index) => (
                 <Cell key={`cell-${index}`} fill={getColor(entry.activity)} />
               ))}

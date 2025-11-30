@@ -19,10 +19,10 @@ export default async function DashboardLayout({
   
   return (
     <UserProvider user={user}>
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+      <div className="min-h-screen bg-[#F9FAFB] dark:bg-gray-900">
         <DashboardHeader />
         <DashboardNav />
-        <main className="container mx-auto px-4 py-8">
+        <main className="container mx-auto px-3 sm:px-4 py-4 sm:py-6 lg:py-8">
           {children}
         </main>
         <GlobalModals />

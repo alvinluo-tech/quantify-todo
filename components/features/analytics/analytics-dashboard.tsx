@@ -1,6 +1,10 @@
 'use client';
 
 import { ActivityHeatmap } from './charts/activity-heatmap';
+import { TaskStatusChart } from './charts/task-status-chart';
+import { PriorityDistribution } from './charts/priority-distribution';
+import { CompletionTrend } from './charts/completion-trend';
+import { ProductivityMetrics } from './charts/productivity-metrics';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 interface AnalyticsDashboardProps {
@@ -9,30 +13,30 @@ interface AnalyticsDashboardProps {
 
 export function AnalyticsDashboard({ tasks }: AnalyticsDashboardProps) {
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle className="text-2xl">Analytics & Insights</CardTitle>
-          <CardDescription>
+          <CardTitle className="text-xl sm:text-2xl font-bold">Analytics & Insights</CardTitle>
+          <CardDescription className="text-sm sm:text-base">
             Track your productivity patterns and progress over time
           </CardDescription>
         </CardHeader>
       </Card>
       
-      <ActivityHeatmap tasks={tasks} />
+      {/* Key Metrics */}
+      <ProductivityMetrics tasks={tasks} />
       
-      {/* Add more analytics components here */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Coming Soon</CardTitle>
-          <CardDescription>
-            More insights including task completion rates, average completion time, and productivity trends
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="text-center text-gray-500">
-          📊 Additional analytics features in development
-        </CardContent>
-      </Card>
+      {/* Completion Trend */}
+      <CompletionTrend tasks={tasks} />
+      
+      {/* Grid Layout for Status and Priority */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+        <TaskStatusChart tasks={tasks} />
+        <PriorityDistribution tasks={tasks} />
+      </div>
+      
+      {/* Activity Heatmap */}
+      <ActivityHeatmap tasks={tasks} />
     </div>
   );
 }

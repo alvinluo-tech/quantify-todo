@@ -29,51 +29,61 @@ export function DashboardHeader() {
   };
   
   return (
-    <header className="sticky top-0 z-10 border-b bg-gradient-to-r from-white via-blue-50/30 to-white dark:from-gray-950 dark:via-blue-950/20 dark:to-gray-950 shadow-sm backdrop-blur-sm">
-      <div className="container mx-auto px-4 py-4">
+    <header className="sticky top-0 z-10 border-b border-gray-200 bg-white/80 dark:bg-gray-950/80 dark:border-gray-800 backdrop-blur-md shadow-sm">
+      <div className="container mx-auto px-3 sm:px-4 py-3 sm:py-4">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Quantified Self Todo</h1>
-            <p className="text-sm text-gray-600 dark:text-gray-400" suppressHydrationWarning>
-              {greeting}, {user?.email?.split('@')[0]} · Progress {">"} Completion
+            <h1 className="text-lg sm:text-xl lg:text-2xl font-bold tracking-tight bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Quantified Self</h1>
+            <p className="text-xs sm:text-sm font-medium text-gray-500 dark:text-gray-400 mt-0.5" suppressHydrationWarning>
+              {greeting}, {user?.email?.split('@')[0]}
             </p>
           </div>
           
-          <div className="flex items-center gap-2">
-            <Button
-              variant="outline"
-              onClick={() => openModal('morningPlanner')}
-              title="打开晨间计划 - 拖拽任务设置优先级"
-            >
-              <ListOrdered size={18} className="mr-2" />
-              晨间计划
-            </Button>
-            <Button
-              variant="outline"
-              onClick={() => openModal('dailyReview')}
-              title="每日回顾 - 回顾今日任务并迁移到明天"
-            >
-              <Sunset size={18} className="mr-2" />
-              每日回顾
-            </Button>
+          <div className="flex items-center gap-2 sm:gap-3">
+            {/* Planning Actions Group */}
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => openModal('morningPlanner')}
+                title="晨间计划"
+                className="h-8 w-8 sm:h-9 sm:w-9 p-0"
+              >
+                <ListOrdered size={18} />
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => openModal('dailyReview')}
+                title="每日回顾"
+                className="h-8 w-8 sm:h-9 sm:w-9 p-0"
+              >
+                <Sunset size={18} />
+              </Button>
+            </div>
             
-            <div className="h-6 w-px bg-gray-300 dark:bg-gray-700 mx-1" />
+            <div className="h-6 w-px bg-gray-200 dark:bg-gray-700" />
             
-            <Button
-              variant="outline"
-              onClick={handleLogout}
-            >
-              <LogOut size={18} className="mr-2" />
-              登出
-            </Button>
-            <Link href="/dashboard/profile" title="个人中心">
-              <Avatar className="h-9 w-9 cursor-pointer ring-2 ring-transparent hover:ring-blue-500 transition-all">
-                <AvatarImage src={user?.user_metadata?.avatar_url} />
-                <AvatarFallback className="bg-gradient-to-br from-blue-500 to-indigo-600 text-white text-sm font-semibold">
-                  {getInitials(user?.user_metadata?.display_name)}
-                </AvatarFallback>
-              </Avatar>
-            </Link>
+            {/* User Actions Group */}
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={handleLogout}
+                title="登出"
+                className="h-8 w-8 sm:h-9 sm:w-9 p-0"
+              >
+                <LogOut size={16} className="sm:w-[18px] sm:h-[18px]" />
+              </Button>
+              <Link href="/dashboard/profile" title="个人中心">
+                <Avatar className="h-8 w-8 sm:h-9 sm:w-9 cursor-pointer ring-2 ring-transparent hover:ring-blue-500 transition-all">
+                  <AvatarImage src={user?.user_metadata?.avatar_url} />
+                  <AvatarFallback className="bg-gradient-to-br from-blue-500 to-indigo-600 text-white text-sm font-semibold">
+                    {getInitials(user?.user_metadata?.display_name)}
+                  </AvatarFallback>
+                </Avatar>
+              </Link>
+            </div>
           </div>
         </div>
       </div>

@@ -74,7 +74,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen max-h-screen overflow-hidden bg-gradient-to-br from-gray-50 via-white to-blue-50">
+    <div className="flex min-h-screen lg:max-h-screen lg:overflow-hidden bg-gradient-to-br from-gray-50 via-white to-blue-50">
       {/* 左侧品牌区域 */}
       <div className="hidden lg:flex lg:w-1/2 xl:w-3/5 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700"></div>
@@ -160,21 +160,21 @@ export default function LoginPage() {
       <div className="flex-1 flex items-center justify-center px-6 py-12">
         <div className="w-full max-w-md">
           {/* 移动端 Logo */}
-          <div className="lg:hidden flex items-center gap-3 mb-8 justify-center">
+          <div className="lg:hidden flex items-center gap-2 mb-6 justify-center">
             <div className="bg-blue-600 p-2 rounded-xl">
-              <CheckSquare className="w-6 h-6 text-white" />
+              <CheckSquare className="w-5 h-5 text-white" />
             </div>
-            <span className="text-xl font-bold text-gray-900">TaskMaster</span>
+            <span className="text-lg font-bold text-gray-900">TaskMaster</span>
           </div>
 
           {/* 表单卡片 */}
-          <div className="bg-white rounded-3xl shadow-2xl shadow-blue-500/10 p-8 border border-gray-100">
+          <div className="bg-white rounded-2xl lg:rounded-3xl shadow-2xl shadow-blue-500/10 p-6 sm:p-8 border border-gray-100">
             {/* 表单头部 */}
-            <div className="text-center mb-8">
-              <h2 className="text-3xl font-bold text-gray-900 mb-2">
+            <div className="text-center mb-6 sm:mb-8">
+              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">
                 {isSignUp ? 'Create Account' : 'Welcome Back'}
               </h2>
-              <p className="text-gray-600">
+              <p className="text-sm sm:text-base text-gray-600">
                 {isSignUp 
                   ? 'Start your productivity journey today' 
                   : 'Sign in to continue your progress'}
@@ -185,10 +185,10 @@ export default function LoginPage() {
             <Button
               type="button"
               variant="outline"
-              className="w-full h-12 mb-6 border-2 hover:bg-gray-50 transition-all"
+              className="w-full h-11 sm:h-12 mb-5 sm:mb-6 border-2 hover:bg-gray-50 transition-all text-sm sm:text-base"
               onClick={handleGoogleLogin}
             >
-              <svg className="mr-3 h-5 w-5" viewBox="0 0 24 24">
+              <svg className="mr-2 sm:mr-3 h-4 w-4 sm:h-5 sm:w-5" viewBox="0 0 24 24">
                 <path
                   d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
                   fill="#4285F4"
@@ -210,17 +210,17 @@ export default function LoginPage() {
             </Button>
 
             {/* 分隔线 */}
-            <div className="relative my-6">
+            <div className="relative my-5 sm:my-6">
               <div className="absolute inset-0 flex items-center">
                 <div className="w-full border-t border-gray-200"></div>
               </div>
               <div className="relative flex justify-center text-xs uppercase">
-                <span className="bg-white px-4 text-gray-500 font-medium">Or continue with email</span>
+                <span className="bg-white px-3 sm:px-4 text-gray-500 font-medium">Or continue with email</span>
               </div>
             </div>
 
             {/* 邮箱密码表单 */}
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
               <div>
                 <Input
                   id="email"
@@ -229,7 +229,7 @@ export default function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="h-12 px-4 border-2 focus:border-blue-500 transition-colors"
+                  className="h-11 sm:h-12 px-3 sm:px-4 border-2 focus:border-blue-500 transition-colors text-sm sm:text-base"
                 />
               </div>
 
@@ -242,19 +242,19 @@ export default function LoginPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   required
                   minLength={6}
-                  className="h-12 px-4 border-2 focus:border-blue-500 transition-colors"
+                  className="h-11 sm:h-12 px-3 sm:px-4 border-2 focus:border-blue-500 transition-colors text-sm sm:text-base"
                 />
               </div>
 
               {error && (
-                <div className="rounded-xl bg-red-50 border border-red-200 p-4 text-sm text-red-600">
+                <div className="rounded-lg sm:rounded-xl bg-red-50 border border-red-200 p-3 sm:p-4 text-xs sm:text-sm text-red-600">
                   {error}
                 </div>
               )}
 
               <Button 
                 type="submit" 
-                className="w-full h-12 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold rounded-xl transition-all shadow-lg shadow-blue-500/30"
+                className="w-full h-11 sm:h-12 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold rounded-xl transition-all shadow-lg shadow-blue-500/30 text-sm sm:text-base"
                 disabled={loading}
               >
                 {loading ? 'Processing...' : isSignUp ? 'Create Account' : 'Sign In'}
@@ -262,7 +262,7 @@ export default function LoginPage() {
             </form>
 
             {/* 切换登录/注册 */}
-            <div className="mt-6 text-center text-sm text-gray-600">
+            <div className="mt-5 sm:mt-6 text-center text-xs sm:text-sm text-gray-600">
               {isSignUp ? (
                 <>
                   Already have an account?{' '}
@@ -290,7 +290,7 @@ export default function LoginPage() {
           </div>
 
           {/* 底部提示 */}
-          <p className="mt-6 text-center text-xs text-gray-500">
+          <p className="mt-4 sm:mt-6 text-center text-xs text-gray-500 px-4">
             By continuing, you agree to our Terms of Service and Privacy Policy
           </p>
         </div>

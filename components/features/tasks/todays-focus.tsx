@@ -61,36 +61,42 @@ export function TodaysFocus({ tasks, onUpdateTask, onUpdateProgress, onDeleteTas
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          {/* Stats */}
-          <div className="grid grid-cols-4 gap-4">
-            <div className="rounded-lg bg-blue-50 dark:bg-blue-950 p-4">
-              <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">
+          {/* Stats Dashboard */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 lg:gap-6 p-1">
+            <div className="flex flex-col items-center justify-center py-2 sm:py-3">
+              <Target className="text-blue-600 dark:text-blue-400 mb-1.5 sm:mb-2" size={18} />
+              <div className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-gray-50">
                 {stats.total}
               </div>
-              <div className="text-sm text-blue-600 dark:text-blue-400">Total Tasks</div>
+              <div className="text-xs font-medium text-gray-500 dark:text-gray-400 mt-1">Total Tasks</div>
             </div>
-            <div className="rounded-lg bg-green-50 dark:bg-green-950 p-4">
-              <div className="text-2xl font-bold text-green-600 dark:text-green-400">
+            <div className="flex flex-col items-center justify-center py-2 sm:py-3">
+              <div className="w-5 h-5 rounded-full bg-green-500 flex items-center justify-center mb-1.5 sm:mb-2">
+                <div className="w-2 h-2 rounded-full bg-white"></div>
+              </div>
+              <div className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-gray-50">
                 {stats.completed}
               </div>
-              <div className="text-sm text-green-600 dark:text-green-400">Completed</div>
+              <div className="text-xs font-medium text-gray-500 dark:text-gray-400 mt-1">Completed</div>
             </div>
-            <div className="rounded-lg bg-orange-50 dark:bg-orange-950 p-4">
-              <div className="text-2xl font-bold text-orange-600 dark:text-orange-400">
+            <div className="flex flex-col items-center justify-center py-2 sm:py-3">
+              <Zap className="text-orange-500 dark:text-orange-400 mb-1.5 sm:mb-2" size={18} />
+              <div className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-gray-50">
                 {stats.inProgress}
               </div>
-              <div className="text-sm text-orange-600 dark:text-orange-400">In Progress</div>
+              <div className="text-xs font-medium text-gray-500 dark:text-gray-400 mt-1">In Progress</div>
             </div>
-            <div className="rounded-lg bg-purple-50 dark:bg-purple-950 p-4">
-              <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">
+            <div className="flex flex-col items-center justify-center py-2 sm:py-3">
+              <Clock className="text-purple-600 dark:text-purple-400 mb-1.5 sm:mb-2" size={18} />
+              <div className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-gray-50">
                 {Math.round(stats.totalTime / 60)}h
               </div>
-              <div className="text-sm text-purple-600 dark:text-purple-400">Est. Time</div>
+              <div className="text-xs font-medium text-gray-500 dark:text-gray-400 mt-1">Est. Time</div>
             </div>
           </div>
           
           {/* Quick filters */}
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-1.5 sm:gap-2">
             <Button
               size="sm"
               variant={quickFilter === 'all' ? 'default' : 'outline'}
@@ -129,13 +135,21 @@ export function TodaysFocus({ tasks, onUpdateTask, onUpdateProgress, onDeleteTas
       {/* Task list */}
       <div className="space-y-3">
         {todaysTasks.length === 0 ? (
-          <Card className="p-12 text-center">
-            <div className="mx-auto max-w-md space-y-4">
+          <Card className="p-12 text-center border border-gray-200 dark:border-gray-800 shadow-sm">
+            <div className="mx-auto max-w-md space-y-5">
               <div className="text-6xl">🎯</div>
-              <h3 className="text-xl font-semibold">No tasks for today!</h3>
+              <h3 className="text-2xl font-bold text-gray-900 dark:text-gray-50">No tasks for today!</h3>
               <p className="text-gray-600 dark:text-gray-400">
-                You're all caught up. Use the Morning Planner to add tasks to your day.
+                You're all caught up. Start planning your day with focused tasks.
               </p>
+              <Button 
+                size="lg" 
+                onClick={() => useUIStore.getState().openModal('morningPlanner')}
+                className="mt-4"
+              >
+                <Target size={18} className="mr-2" />
+                开始今日规划
+              </Button>
             </div>
           </Card>
         ) : (

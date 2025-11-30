@@ -101,52 +101,40 @@ export function DailyReview({ open, onClose, tasks }: DailyReviewProps) {
   
   return (
     <Dialog open={open} onOpenChange={(isOpen) => !isOpen && handleClose()}>
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="max-w-[95vw] sm:max-w-xl lg:max-w-2xl max-h-[90vh] overflow-y-auto backdrop-blur-sm">
         <DialogHeader>
-          <DialogTitle className="text-2xl">Daily Review</DialogTitle>
-          <DialogDescription>
+          <DialogTitle className="text-lg sm:text-xl lg:text-2xl font-bold">Daily Review</DialogTitle>
+          <DialogDescription className="text-sm sm:text-base">
             Reflect on today's progress and plan for tomorrow
           </DialogDescription>
         </DialogHeader>
         
-        <div className="space-y-6">
+        <div className="space-y-4 sm:space-y-6">
           {/* Summary Stats */}
-          <div className="grid grid-cols-3 gap-4">
-            <Card className="bg-green-50 dark:bg-green-950 p-4">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="text-green-600 dark:text-green-400" size={24} />
-                <div>
-                  <div className="text-2xl font-bold text-green-600 dark:text-green-400">
-                    {todayStats.completed.length}
-                  </div>
-                  <div className="text-sm text-green-600 dark:text-green-400">Completed</div>
-                </div>
+          <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-6 p-3 sm:p-4 bg-gray-50 dark:bg-gray-900 rounded-lg">
+            <div className="flex flex-col items-center justify-center py-2">
+              <CheckCircle2 className="text-green-600 dark:text-green-400 mb-1.5 sm:mb-2" size={20} />
+              <div className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-gray-50">
+                {todayStats.completed.length}
               </div>
-            </Card>
+              <div className="text-xs font-medium text-gray-500 dark:text-gray-400 mt-1">Completed</div>
+            </div>
             
-            <Card className="bg-blue-50 dark:bg-blue-950 p-4">
-              <div className="flex items-center gap-2">
-                <TrendingUp className="text-blue-600 dark:text-blue-400" size={24} />
-                <div>
-                  <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">
-                    {todayStats.updated.length}
-                  </div>
-                  <div className="text-sm text-blue-600 dark:text-blue-400">Updated</div>
-                </div>
+            <div className="flex flex-col items-center justify-center py-2">
+              <TrendingUp className="text-blue-600 dark:text-blue-400 mb-1.5 sm:mb-2" size={20} />
+              <div className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-gray-50">
+                {todayStats.updated.length}
               </div>
-            </Card>
+              <div className="text-xs font-medium text-gray-500 dark:text-gray-400 mt-1">Updated</div>
+            </div>
             
-            <Card className="bg-purple-50 dark:bg-purple-950 p-4">
-              <div className="flex items-center gap-2">
-                <Circle className="text-purple-600 dark:text-purple-400" size={24} />
-                <div>
-                  <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">
-                    {Math.round(todayStats.totalTime / 60)}h
-                  </div>
-                  <div className="text-sm text-purple-600 dark:text-purple-400">Time Logged</div>
-                </div>
+            <div className="flex flex-col items-center justify-center py-2">
+              <Circle className="text-purple-600 dark:text-purple-400 mb-1.5 sm:mb-2" size={20} />
+              <div className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-gray-50">
+                {Math.round(todayStats.totalTime / 60)}h
               </div>
-            </Card>
+              <div className="text-xs font-medium text-gray-500 dark:text-gray-400 mt-1">Time Logged</div>
+            </div>
           </div>
           
           {/* Completed Tasks */}

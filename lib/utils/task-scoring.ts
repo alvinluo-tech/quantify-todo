@@ -67,20 +67,20 @@ export function getDeadlineStatus(deadline: string | null): 'overdue' | 'today' 
 }
 
 /**
- * Get CSS classes for deadline status
+ * Get CSS classes for deadline status (low saturation badge style)
  */
 export function getDeadlineColor(status: ReturnType<typeof getDeadlineStatus>): string {
   switch (status) {
     case 'overdue':
-      return 'text-red-600 dark:text-red-400';
+      return 'bg-red-50 text-red-700 border-red-200 dark:bg-red-900/30 dark:text-red-300 dark:border-red-800';
     case 'today':
-      return 'text-orange-600 dark:text-orange-400';
+      return 'bg-orange-50 text-orange-700 border-orange-200 dark:bg-orange-900/30 dark:text-orange-300 dark:border-orange-800';
     case 'soon':
-      return 'text-yellow-600 dark:text-yellow-400';
+      return 'bg-yellow-50 text-yellow-700 border-yellow-200 dark:bg-yellow-900/30 dark:text-yellow-300 dark:border-yellow-800';
     case 'future':
-      return 'text-green-600 dark:text-green-400';
+      return 'bg-green-50 text-green-700 border-green-200 dark:bg-green-900/30 dark:text-green-300 dark:border-green-800';
     default:
-      return 'text-gray-500';
+      return 'bg-gray-50 text-gray-700 border-gray-200 dark:bg-gray-800/50 dark:text-gray-300 dark:border-gray-700';
   }
 }
 
