@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import { ProfileClient } from '@/components/features/profile/profile-client';
+import { getUserPreferences } from '@/lib/actions/profile-actions';
 
 export default async function ProfilePage() {
   const supabase = await createClient();
@@ -10,5 +11,9 @@ export default async function ProfilePage() {
     redirect('/login');
   }
   
-  return <ProfileClient user={user} />;
+  // 获取用户偏好设置
+  const preferencesResult = await getUserPreferences();
+  const preferences = preferencesResult.success ? preferencesResult.data : null;
+  
+  return <ProfileClient user={user} initialPreferences={preferences} />;
 }

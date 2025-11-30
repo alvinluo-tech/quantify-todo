@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useTransition, useRef } from 'react';
 import { User } from '@supabase/supabase-js';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -11,97 +11,176 @@ import { Separator } from '@/components/ui/separator';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { User as UserIcon, Bell, Palette, Clock, Mail, Shield, Trash2, Save } from 'lucide-react';
-import { createClient } from '@/lib/supabase/client';
+import { User as UserIcon, Bell, Palette, Clock, Mail, Shield, Trash2, Save, Upload } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import { UserPreferences } from '@/lib/supabase/types';
+import { 
+  updateUserPreferences, 
+  updateDisplayName, 
+  updatePassword,
+  uploadAvatar,
+  deleteAccount 
+} from '@/lib/actions/profile-actions';
 
 interface ProfileClientProps {
   user: User;
+  initialPreferences: UserPreferences | null;
 }
 
-export function ProfileClient({ user }: ProfileClientProps) {
+export function ProfileClient({ user, initialPreferences }: ProfileClientProps) {
   const router = useRouter();
-  const [loading, setLoading] = useState(false);
+  const [isPending, startTransition] = useTransition();
   const [message, setMessage] = useState('');
+  const fileInputRef = useRef<HTMLInputElement>(null);
   
   // 个人信息状态
   const [displayName, setDisplayName] = useState(user.user_metadata?.display_name || '');
   const [email] = useState(user.email || '');
+  const [avatarUrl, setAvatarUrl] = useState(user.user_metadata?.avatar_url || '');
   
   // 通知设置
-  const [emailNotifications, setEmailNotifications] = useState(true);
-  const [morningPlannerNotification, setMorningPlannerNotification] = useState(true);
-  const [dailyReviewNotification, setDailyReviewNotification] = useState(true);
-  const [taskReminders, setTaskReminders] = useState(true);
+  const [emailNotifications, setEmailNotifications] = useState(initialPreferences?.email_notifications ?? true);
+  const [morningPlannerNotification, setMorningPlannerNotification] = useState(initialPreferences?.morning_planner_notification ?? true);
+  const [dailyReviewNotification, setDailyReviewNotification] = useState(initialPreferences?.daily_review_notification ?? true);
+  const [taskReminders, setTaskReminders] = useState(initialPreferences?.task_reminders ?? true);
   
   // 偏好设置
-  const [theme, setTheme] = useState('system');
-  const [language, setLanguage] = useState('zh-CN');
-  const [startOfWeek, setStartOfWeek] = useState('monday');
-  const [dateFormat, setDateFormat] = useState('YYYY-MM-DD');
-  const [timeFormat, setTimeFormat] = useState('24h');
+  const [theme, setTheme] = useState(initialPreferences?.theme || 'system');
+  const [language, setLanguage] = useState(initialPreferences?.language || 'zh-CN');
+  const [startOfWeek, setStartOfWeek] = useState(initialPreferences?.start_of_week || 'monday');
+  const [dateFormat, setDateFormat] = useState(initialPreferences?.date_format || 'YYYY-MM-DD');
+  const [timeFormat, setTimeFormat] = useState(initialPreferences?.time_format || '24h');
   
   // 时间设置
-  const [morningPlannerTime, setMorningPlannerTime] = useState('09:00');
-  const [dailyReviewTime, setDailyReviewTime] = useState('18:00');
-  const [workingHoursStart, setWorkingHoursStart] = useState('09:00');
-  const [workingHoursEnd, setWorkingHoursEnd] = useState('18:00');
+  const [morningPlannerTime, setMorningPlannerTime] = useState(initialPreferences?.morning_planner_time || '09:00');
+  const [dailyReviewTime, setDailyReviewTime] = useState(initialPreferences?.daily_review_time || '18:00');
+  const [workingHoursStart, setWorkingHoursStart] = useState(initialPreferences?.working_hours_start || '09:00');
+  const [workingHoursEnd, setWorkingHoursEnd] = useState(initialPreferences?.working_hours_end || '18:00');
   
-  const handleSaveProfile = async () => {
-    setLoading(true);
-    setMessage('');
-    
-    try {
-      const supabase = createClient();
-      const { error } = await supabase.auth.updateUser({
-        data: { display_name: displayName }
-      });
-      
-      if (error) throw error;
-      
-      setMessage('个人信息已更新');
-      setTimeout(() => setMessage(''), 3000);
-    } catch (error: any) {
-      setMessage('更新失败: ' + error.message);
-    } finally {
-      setLoading(false);
-    }
+  // 密码修改
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  
+  const showMessage = (msg: string, isError = false) => {
+    setMessage(isError ? `❌ ${msg}` : `✅ ${msg}`);
+    setTimeout(() => setMessage(''), 3000);
   };
   
-  const handleChangePassword = async (currentPassword: string, newPassword: string) => {
-    setLoading(true);
-    setMessage('');
-    
-    try {
-      const supabase = createClient();
-      const { error } = await supabase.auth.updateUser({
-        password: newPassword
+  const handleSaveProfile = async () => {
+    startTransition(async () => {
+      const result = await updateDisplayName(displayName);
+      if (result.success) {
+        showMessage('个人信息已更新');
+        router.refresh();
+      } else {
+        showMessage(result.error || '更新失败', true);
+      }
+    });
+  };
+  
+  const handleSaveNotifications = async () => {
+    startTransition(async () => {
+      const result = await updateUserPreferences({
+        email_notifications: emailNotifications,
+        morning_planner_notification: morningPlannerNotification,
+        daily_review_notification: dailyReviewNotification,
+        task_reminders: taskReminders,
       });
-      
-      if (error) throw error;
-      
-      setMessage('密码已更新');
-      setTimeout(() => setMessage(''), 3000);
-    } catch (error: any) {
-      setMessage('密码更新失败: ' + error.message);
-    } finally {
-      setLoading(false);
+      if (result.success) {
+        showMessage('通知设置已保存');
+      } else {
+        showMessage(result.error || '保存失败', true);
+      }
+    });
+  };
+  
+  const handleSavePreferences = async () => {
+    startTransition(async () => {
+      const result = await updateUserPreferences({
+        theme,
+        language,
+        start_of_week: startOfWeek,
+        date_format: dateFormat,
+        time_format: timeFormat,
+      });
+      if (result.success) {
+        showMessage('偏好设置已保存');
+      } else {
+        showMessage(result.error || '保存失败', true);
+      }
+    });
+  };
+  
+  const handleSaveTimeSettings = async () => {
+    startTransition(async () => {
+      const result = await updateUserPreferences({
+        morning_planner_time: morningPlannerTime,
+        daily_review_time: dailyReviewTime,
+        working_hours_start: workingHoursStart,
+        working_hours_end: workingHoursEnd,
+      });
+      if (result.success) {
+        showMessage('时间设置已保存');
+      } else {
+        showMessage(result.error || '保存失败', true);
+      }
+    });
+  };
+  
+  const handleChangePassword = async () => {
+    if (newPassword.length < 6) {
+      showMessage('密码至少需要6个字符', true);
+      return;
     }
+    if (newPassword !== confirmPassword) {
+      showMessage('两次输入的密码不一致', true);
+      return;
+    }
+    
+    startTransition(async () => {
+      const result = await updatePassword(newPassword);
+      if (result.success) {
+        showMessage('密码已更新');
+        setNewPassword('');
+        setConfirmPassword('');
+      } else {
+        showMessage(result.error || '密码更新失败', true);
+      }
+    });
+  };
+  
+  const handleAvatarUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    
+    startTransition(async () => {
+      const formData = new FormData();
+      formData.append('avatar', file);
+      
+      const result = await uploadAvatar(formData);
+      if (result.success && result.data) {
+        setAvatarUrl(result.data.url);
+        showMessage('头像已更新');
+        router.refresh();
+      } else {
+        showMessage(result.error || '上传失败', true);
+      }
+    });
   };
   
   const handleDeleteAccount = async () => {
-    if (!confirm('确定要删除账户吗？此操作不可逆！')) return;
+    if (!confirm('⚠️ 确定要删除账户吗？\n\n这将删除你的所有任务数据，此操作不可逆！')) return;
+    if (!confirm('🚨 最后确认：真的要删除账户吗？')) return;
     
-    setLoading(true);
-    try {
-      const supabase = createClient();
-      // 这里需要实现服务端 API 来删除用户数据
-      alert('账户删除功能需要后端支持，请联系管理员');
-    } catch (error: any) {
-      setMessage('删除失败: ' + error.message);
-    } finally {
-      setLoading(false);
-    }
+    startTransition(async () => {
+      const result = await deleteAccount();
+      if (result.success) {
+        alert(result.message || '账户数据已清除');
+        router.push('/login');
+      } else {
+        showMessage(result.error || '删除失败', true);
+      }
+    });
   };
   
   const getInitials = (name: string) => {
@@ -130,12 +209,14 @@ export function ProfileClient({ user }: ProfileClientProps) {
       <Card className="mb-4 sm:mb-6 bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-950 dark:to-indigo-950 border-blue-200 dark:border-blue-800">
         <CardContent className="pt-4 sm:pt-6">
           <div className="flex items-center gap-3 sm:gap-4 lg:gap-6">
-            <Avatar className="h-16 w-16 sm:h-20 sm:w-20 lg:h-24 lg:w-24 border-2 sm:border-4 border-white dark:border-gray-800 shadow-lg">
-              <AvatarImage src={user.user_metadata?.avatar_url} />
-              <AvatarFallback className="bg-gradient-to-br from-blue-500 to-indigo-600 text-white text-2xl font-bold">
-                {getInitials(displayName)}
-              </AvatarFallback>
-            </Avatar>
+            <div className="relative">
+              <Avatar className="h-16 w-16 sm:h-20 sm:w-20 lg:h-24 lg:w-24 border-2 sm:border-4 border-white dark:border-gray-800 shadow-lg">
+                <AvatarImage src={avatarUrl} />
+                <AvatarFallback className="bg-gradient-to-br from-blue-500 to-indigo-600 text-white text-2xl font-bold">
+                  {getInitials(displayName)}
+                </AvatarFallback>
+              </Avatar>
+            </div>
             <div className="flex-1">
               <h2 className="text-lg sm:text-xl lg:text-2xl font-bold mb-1">{displayName || '未设置姓名'}</h2>
               <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 flex items-center gap-1.5 sm:gap-2">
@@ -143,7 +224,21 @@ export function ProfileClient({ user }: ProfileClientProps) {
                 {email}
               </p>
               <div className="flex gap-2 mt-2 sm:mt-3">
-                <Button variant="outline" size="sm" className="bg-white dark:bg-gray-800">
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={handleAvatarUpload}
+                />
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  className="bg-white dark:bg-gray-800"
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={isPending}
+                >
+                  <Upload size={14} className="mr-1.5" />
                   更换头像
                 </Button>
               </div>
@@ -206,9 +301,9 @@ export function ProfileClient({ user }: ProfileClientProps) {
                 <p className="text-sm text-gray-500">邮箱地址不可修改</p>
               </div>
               
-              <Button onClick={handleSaveProfile} disabled={loading} className="w-full sm:w-auto">
+              <Button onClick={handleSaveProfile} disabled={isPending} className="w-full sm:w-auto">
                 <Save size={16} className="mr-2" />
-                {loading ? '保存中...' : '保存更改'}
+                {isPending ? '保存中...' : '保存更改'}
               </Button>
             </CardContent>
           </Card>
@@ -275,6 +370,11 @@ export function ProfileClient({ user }: ProfileClientProps) {
                   onCheckedChange={setTaskReminders}
                 />
               </div>
+              
+              <Button onClick={handleSaveNotifications} disabled={isPending} className="w-full sm:w-auto mt-4">
+                <Save size={16} className="mr-2" />
+                {isPending ? '保存中...' : '保存设置'}
+              </Button>
             </CardContent>
           </Card>
         </TabsContent>
@@ -353,6 +453,11 @@ export function ProfileClient({ user }: ProfileClientProps) {
                   </SelectContent>
                 </Select>
               </div>
+              
+              <Button onClick={handleSavePreferences} disabled={isPending} className="w-full sm:w-auto mt-4">
+                <Save size={16} className="mr-2" />
+                {isPending ? '保存中...' : '保存设置'}
+              </Button>
             </CardContent>
           </Card>
         </TabsContent>
@@ -416,6 +521,11 @@ export function ProfileClient({ user }: ProfileClientProps) {
                   工作时间外的任务会被标记为非工作时间任务
                 </p>
               </div>
+              
+              <Button onClick={handleSaveTimeSettings} disabled={isPending} className="w-full sm:w-auto mt-4">
+                <Save size={16} className="mr-2" />
+                {isPending ? '保存中...' : '保存设置'}
+              </Button>
             </CardContent>
           </Card>
         </TabsContent>
@@ -433,9 +543,37 @@ export function ProfileClient({ user }: ProfileClientProps) {
                 <p className="text-sm text-gray-500">
                   定期更新密码可以提高账户安全性
                 </p>
-                <Button variant="outline">
-                  修改密码
-                </Button>
+                <div className="space-y-3 max-w-md">
+                  <div className="space-y-2">
+                    <Label htmlFor="new-password">新密码</Label>
+                    <Input
+                      id="new-password"
+                      type="password"
+                      value={newPassword}
+                      onChange={(e) => setNewPassword(e.target.value)}
+                      placeholder="至少6个字符"
+                      minLength={6}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="confirm-password">确认新密码</Label>
+                    <Input
+                      id="confirm-password"
+                      type="password"
+                      value={confirmPassword}
+                      onChange={(e) => setConfirmPassword(e.target.value)}
+                      placeholder="再次输入新密码"
+                      minLength={6}
+                    />
+                  </div>
+                  <Button 
+                    variant="outline"
+                    onClick={handleChangePassword}
+                    disabled={isPending || !newPassword || !confirmPassword}
+                  >
+                    {isPending ? '更新中...' : '更新密码'}
+                  </Button>
+                </div>
               </div>
               
               <Separator />
@@ -468,10 +606,10 @@ export function ProfileClient({ user }: ProfileClientProps) {
                 <Button 
                   variant="destructive" 
                   onClick={handleDeleteAccount}
-                  disabled={loading}
+                  disabled={isPending}
                 >
                   <Trash2 size={16} className="mr-2" />
-                  删除账户
+                  {isPending ? '删除中...' : '删除账户'}
                 </Button>
               </div>
             </CardContent>
