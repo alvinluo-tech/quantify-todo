@@ -1,6 +1,6 @@
 'use client';
 
-import { useTransition, useOptimistic } from 'react';
+import { useTransition, useOptimistic, useEffect } from 'react';
 import { Task } from '@/lib/supabase/types';
 import { TaskItem } from './task-item';
 import { TaskFormDialog } from './task-form-dialog';
@@ -8,9 +8,6 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Plus } from 'lucide-react';
 import { buildTaskTree } from '@/lib/utils/task-tree';
-import { MorningPlanner } from '../planning/morning-planner';
-import { DailyReview } from '../planning/daily-review';
-import { useTimeCheck, useMorningPlanner, useDailyReview } from '@/lib/hooks/use-time-check';
 import { useUIStore } from '@/lib/store/ui-store';
 import { updateTask, updateTaskProgress, deleteTask } from '@/lib/actions/task-actions';
 
@@ -44,20 +41,6 @@ export function TaskListClient({ initialTasks }: TaskListClientProps) {
     editingParentId, 
     clearEditContext 
   } = useUIStore();
-  
-  // 时间检查
-  const { showMorningPlanner: shouldShowMorning, showDailyReview: shouldShowReview } = useTimeCheck();
-  const morningPlanner = useMorningPlanner();
-  const dailyReview = useDailyReview();
-  
-  // 如果应该显示，打开对话框
-  if (shouldShowMorning && !morningPlanner.isOpen) {
-    morningPlanner.open();
-  }
-  
-  if (shouldShowReview && !dailyReview.isOpen) {
-    dailyReview.open();
-  }
   
   // 乐观更新处理函数
   const handleUpdateTask = async (taskId: string, data: Partial<Task>) => {
@@ -158,16 +141,6 @@ export function TaskListClient({ initialTasks }: TaskListClientProps) {
         open={modals.addSubtask} 
         parentId={editingParentId || undefined}
         onClose={() => { closeModal('addSubtask'); clearEditContext(); }} 
-      />
-      <MorningPlanner 
-        open={morningPlanner.isOpen || modals.morningPlanner} 
-        onClose={morningPlanner.close} 
-        tasks={optimisticTasks} 
-      />
-      <DailyReview 
-        open={dailyReview.isOpen || modals.dailyReview} 
-        onClose={dailyReview.close} 
-        tasks={optimisticTasks} 
       />
     </>
   );

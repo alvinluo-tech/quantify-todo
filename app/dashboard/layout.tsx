@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import { UserProvider } from '@/lib/contexts/user-context';
 import { DashboardHeader } from '@/components/layout/dashboard-header';
 import { DashboardNav } from '@/components/layout/dashboard-nav';
+import { GlobalModals } from '@/components/layout/global-modals';
 
 export default async function DashboardLayout({
   children,
@@ -24,6 +25,7 @@ export default async function DashboardLayout({
         <main className="container mx-auto px-4 py-8">
           {children}
         </main>
+        <GlobalModals />
       </div>
     </UserProvider>
   );

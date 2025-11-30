@@ -72,6 +72,11 @@ export function DailyReview({ open, onClose, tasks }: DailyReviewProps) {
     setSelectedTasksToMigrate(newSet);
   };
   
+  const handleClose = () => {
+    onClose();
+    closeModal('dailyReview');
+  };
+  
   const handleMigrateTasks = () => {
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
@@ -90,13 +95,12 @@ export function DailyReview({ open, onClose, tasks }: DailyReviewProps) {
         }
       }
       
-      onClose();
-      closeModal('dailyReview');
+      handleClose();
     });
   };
   
   return (
-    <Dialog open={open} onOpenChange={onClose}>
+    <Dialog open={open} onOpenChange={(isOpen) => !isOpen && handleClose()}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="text-2xl">Daily Review</DialogTitle>
@@ -218,7 +222,7 @@ export function DailyReview({ open, onClose, tasks }: DailyReviewProps) {
         </div>
         
         <DialogFooter>
-          <Button variant="outline" onClick={() => { onClose(); closeModal('dailyReview'); }} disabled={isPending}>
+          <Button variant="outline" onClick={handleClose} disabled={isPending}>
             Skip
           </Button>
           <Button onClick={handleMigrateTasks} disabled={isPending}>

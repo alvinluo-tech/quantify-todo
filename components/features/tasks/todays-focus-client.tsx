@@ -3,10 +3,6 @@
 import { useTransition, useOptimistic } from 'react';
 import { Task } from '@/lib/supabase/types';
 import { TodaysFocus } from './todays-focus';
-import { MorningPlanner } from '../planning/morning-planner';
-import { DailyReview } from '../planning/daily-review';
-import { useTimeCheck, useMorningPlanner, useDailyReview } from '@/lib/hooks/use-time-check';
-import { useUIStore } from '@/lib/store/ui-store';
 import { updateTask, updateTaskProgress, deleteTask } from '@/lib/actions/task-actions';
 
 interface TodaysFocusClientProps {
@@ -29,11 +25,6 @@ export function TodaysFocusClient({ initialTasks }: TodaysFocusClientProps) {
       return state;
     }
   );
-  
-  const { showMorningPlanner: shouldShowMorning, showDailyReview: shouldShowReview } = useTimeCheck();
-  const morningPlanner = useMorningPlanner();
-  const dailyReview = useDailyReview();
-  const { modals } = useUIStore();
   
   // 乐观更新处理函数
   const handleUpdateTask = async (taskId: string, data: Partial<Task>) => {
@@ -76,33 +67,12 @@ export function TodaysFocusClient({ initialTasks }: TodaysFocusClientProps) {
     });
   };
   
-  // 如果应该显示，打开对话框
-  if (shouldShowMorning && !morningPlanner.isOpen) {
-    morningPlanner.open();
-  }
-  
-  if (shouldShowReview && !dailyReview.isOpen) {
-    dailyReview.open();
-  }
-  
   return (
-    <>
-      <TodaysFocus 
-        tasks={optimisticTasks}
-        onUpdateTask={handleUpdateTask}
-        onUpdateProgress={handleUpdateProgress}
-        onDeleteTask={handleDeleteTask}
-      />
-      <MorningPlanner 
-        open={morningPlanner.isOpen || modals.morningPlanner} 
-        onClose={morningPlanner.close} 
-        tasks={optimisticTasks} 
-      />
-      <DailyReview 
-        open={dailyReview.isOpen || modals.dailyReview} 
-        onClose={dailyReview.close} 
-        tasks={optimisticTasks} 
-      />
-    </>
+    <TodaysFocus 
+      tasks={optimisticTasks}
+      onUpdateTask={handleUpdateTask}
+      onUpdateProgress={handleUpdateProgress}
+      onDeleteTask={handleDeleteTask}
+    />
   );
 }

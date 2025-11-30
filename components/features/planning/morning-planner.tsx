@@ -33,7 +33,7 @@ export function MorningPlanner({ open, onClose, tasks }: MorningPlannerProps) {
   const sensors = useSensors(
     useSensor(PointerSensor, {
       activationConstraint: {
-        distance: 5, // 减小激活距离，让拖拽更灵敏
+        distance: 8, // 增加激活距离，避免误触发拖拽
       },
     })
   );
@@ -110,7 +110,7 @@ export function MorningPlanner({ open, onClose, tasks }: MorningPlannerProps) {
   }
   
   return (
-    <Dialog open={open} onOpenChange={(isOpen) => !isOpen && handleClose()}>
+    <Dialog open={open} onOpenChange={(isOpen) => { if (!isOpen) handleClose(); }}>
       <DialogContent className="max-w-6xl h-[85vh] flex flex-col">
         <DialogHeader className="flex-shrink-0">
           <DialogTitle className="text-2xl">Morning Planner</DialogTitle>

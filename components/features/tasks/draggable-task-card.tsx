@@ -26,6 +26,7 @@ export function DraggableTaskCard({ task, isDragging = false }: DraggableTaskCar
     listeners,
     setNodeRef,
     transform,
+    isDragging: isBeingDragged,
   } = useDraggable({ 
     id: task.id,
     disabled: isDragging, // 如果是 overlay，禁用拖拽
@@ -48,14 +49,18 @@ export function DraggableTaskCard({ task, isDragging = false }: DraggableTaskCar
     <Card
       ref={setNodeRef}
       style={style}
-      {...attributes}
-      {...listeners}
-      className={`cursor-grab p-3 transition-shadow hover:shadow-md active:cursor-grabbing ${
-        isDragging ? 'shadow-2xl rotate-2 scale-105' : ''
+      className={`p-3 transition-all ${
+        isBeingDragged ? 'opacity-40 border-2 border-dashed border-blue-400' : 'hover:shadow-md'
+      } ${
+        isDragging ? 'opacity-90 shadow-2xl rotate-3 scale-105' : ''
       }`}
     >
       <div className="flex items-start gap-2">
-        <div className="mt-1 text-gray-400">
+        <div 
+          {...attributes}
+          {...listeners}
+          className="mt-1 text-gray-400 cursor-grab active:cursor-grabbing hover:text-gray-600 transition-colors"
+        >
           <GripVertical size={16} />
         </div>
         

@@ -15,7 +15,7 @@ export function useTimeCheck(): TimeCheckResult {
   const [greeting, setGreeting] = useState('Hello');
   
   useEffect(() => {
-    // 检查是否需要显示晨间计划器
+    // 检查是否需要显示晨间计划器（只检查一次）
     if (TimeService.shouldShowMorningPlanner()) {
       // 延迟1秒显示，让用户先看到主界面
       const timer = setTimeout(() => {
@@ -24,6 +24,18 @@ export function useTimeCheck(): TimeCheckResult {
       
       return () => clearTimeout(timer);
     }
+  }, []);
+  
+  // 监听 storage 变化，如果标记已显示则重置状态
+  useEffect(() => {
+    const handleStorageChange = () => {
+      if (!TimeService.shouldShowMorningPlanner()) {
+        setShowMorningPlanner(false);
+      }
+    };
+    
+    window.addEventListener('storage', handleStorageChange);
+    return () => window.removeEventListener('storage', handleStorageChange);
   }, []);
   
   useEffect(() => {
@@ -57,15 +69,21 @@ export function useTimeCheck(): TimeCheckResult {
 
 export function useMorningPlanner() {
   const [isOpen, setIsOpen] = useState(false);
+  const [hasShownToday, setHasShownToday] = useState(false);
   
-  const open = () => setIsOpen(true);
+  const open = () => {
+    if (!hasShownToday) {
+      setIsOpen(true);
+    }
+  };
   
   const close = () => {
     setIsOpen(false);
+    setHasShownToday(true);
     TimeService.markMorningPlannerShown();
   };
   
-  return { isOpen, open, close };
+  return { isOpen, open, close, hasShownToday };
 }
 
 export function useDailyReview() {
