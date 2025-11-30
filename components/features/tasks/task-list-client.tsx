@@ -11,6 +11,7 @@ import { buildTaskTree } from '@/lib/utils/task-tree';
 import { useUIStore } from '@/lib/store/ui-store';
 import { updateTask, updateTaskProgress, deleteTask } from '@/lib/actions/task-actions';
 import { useRealtimeTasks } from '@/lib/hooks/use-realtime-tasks';
+import { useTranslations } from '@/lib/contexts/i18n-context';
 
 interface TaskListClientProps {
   initialTasks: Task[];
@@ -18,6 +19,7 @@ interface TaskListClientProps {
 
 export function TaskListClient({ initialTasks }: TaskListClientProps) {
   const [isPending, startTransition] = useTransition();
+  const t = useTranslations('taskList');
   
   // 实时同步任务数据
   const realtimeTasks = useRealtimeTasks(initialTasks);
@@ -95,13 +97,13 @@ export function TaskListClient({ initialTasks }: TaskListClientProps) {
       <div className="space-y-4 sm:space-y-6">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
           <div>
-            <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-50">All Tasks</h2>
-            <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">Manage and organize all your tasks</p>
+            <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-50">{t('allTasks')}</h2>
+            <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">{t('manageAndOrganize')}</p>
           </div>
           <Button onClick={() => openModal('taskForm')} disabled={isPending} size="default" className="sm:size-lg w-full sm:w-auto">
             <Plus size={18} className="sm:w-5 sm:h-5" />
-            <span className="hidden xs:inline">New Task</span>
-            <span className="xs:hidden">New</span>
+            <span className="hidden xs:inline">{t('newTask')}</span>
+            <span className="xs:hidden">{t('new')}</span>
           </Button>
         </div>
         
@@ -110,13 +112,13 @@ export function TaskListClient({ initialTasks }: TaskListClientProps) {
             <Card className="p-8 sm:p-12 lg:p-16 text-center border border-gray-200 dark:border-gray-800">
               <div className="mx-auto max-w-md space-y-3 sm:space-y-4 lg:space-y-5">
                 <div className="text-5xl sm:text-6xl lg:text-7xl">📝</div>
-                <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-gray-900 dark:text-gray-50">No tasks yet!</h3>
+                <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-gray-900 dark:text-gray-50">{t('noTasksYet')}</h3>
                 <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
-                  Create your first task to start tracking your progress and achieving your goals.
+                  {t('createFirstTask')}
                 </p>
                 <Button onClick={() => openModal('taskForm')} size="default" className="sm:size-lg mt-4">
                   <Plus size={18} className="sm:w-5 sm:h-5" />
-                  Create Your First Task
+                  {t('createYourFirstTask')}
                 </Button>
               </div>
             </Card>

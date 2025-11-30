@@ -3,6 +3,7 @@
 import { useMemo } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from 'recharts';
+import { useTranslations } from '@/lib/contexts/i18n-context';
 
 interface TaskStatusChartProps {
   tasks: any[];
@@ -14,13 +15,15 @@ const COLORS = {
   done: '#34d399',
 };
 
-const STATUS_LABELS = {
-  todo: 'To Do',
-  'in-progress': 'In Progress',
-  done: 'Completed',
-};
-
 export function TaskStatusChart({ tasks }: TaskStatusChartProps) {
+  const t = useTranslations('analytics');
+  
+  const STATUS_LABELS = {
+    todo: t('todo'),
+    'in-progress': t('inProgress'),
+    done: t('completed'),
+  };
+  
   const statusData = useMemo(() => {
     const counts = {
       todo: 0,
@@ -46,8 +49,8 @@ export function TaskStatusChart({ tasks }: TaskStatusChartProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Task Status Distribution</CardTitle>
-        <CardDescription>Overview of your task completion status</CardDescription>
+        <CardTitle>{t('taskStatus')}</CardTitle>
+        <CardDescription>{t('statusOverview')}</CardDescription>
       </CardHeader>
       <CardContent>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
@@ -101,7 +104,7 @@ export function TaskStatusChart({ tasks }: TaskStatusChartProps) {
             ))}
             <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
               <div className="flex items-center justify-between">
-                <span className="font-semibold text-gray-600 dark:text-gray-400">Total Tasks</span>
+                <span className="font-semibold text-gray-600 dark:text-gray-400">{t('totalTasks')}</span>
                 <span className="text-2xl font-extrabold text-gray-900 dark:text-gray-50">{total}</span>
               </div>
             </div>

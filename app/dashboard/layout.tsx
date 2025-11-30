@@ -4,6 +4,7 @@ import { UserProvider } from '@/lib/contexts/user-context';
 import { DashboardHeader } from '@/components/layout/dashboard-header';
 import { DashboardNav } from '@/components/layout/dashboard-nav';
 import { GlobalModals } from '@/components/layout/global-modals';
+import { SessionTracker } from '@/components/features/profile/session-tracker';
 
 export default async function DashboardLayout({
   children,
@@ -19,6 +20,7 @@ export default async function DashboardLayout({
   
   return (
     <UserProvider user={user}>
+      <SessionTracker />
       <div className="min-h-screen bg-[#F9FAFB] dark:bg-gray-900">
         <DashboardHeader />
         <DashboardNav />

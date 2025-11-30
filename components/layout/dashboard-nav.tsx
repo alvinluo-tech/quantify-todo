@@ -3,9 +3,11 @@
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { ListTodo, Target, BarChart3 } from 'lucide-react';
+import { useTranslations } from '@/lib/contexts/i18n-context';
 
 export function DashboardNav() {
   const pathname = usePathname();
+  const t = useTranslations('nav');
   
   const isActive = (path: string) => pathname === path;
   
@@ -22,8 +24,8 @@ export function DashboardNav() {
             }`}
           >
             <Target size={16} className="sm:w-[18px] sm:h-[18px]" />
-            <span className="hidden min-[450px]:inline">Today's Focus</span>
-            <span className="min-[450px]:hidden">Today</span>
+            <span className="hidden min-[450px]:inline">{t('todaysFocus')}</span>
+            <span className="min-[450px]:hidden">{t('today')}</span>
             {isActive('/dashboard/today') && (
               <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-600 dark:bg-blue-400 rounded-full" />
             )}
@@ -37,7 +39,7 @@ export function DashboardNav() {
             }`}
           >
             <ListTodo size={16} className="sm:w-[18px] sm:h-[18px]" />
-            <span>All Tasks</span>
+            <span>{t('allTasks')}</span>
             {isActive('/dashboard') && (
               <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-600 dark:bg-blue-400 rounded-full" />
             )}
@@ -51,7 +53,7 @@ export function DashboardNav() {
             }`}
           >
             <BarChart3 size={16} className="sm:w-[18px] sm:h-[18px]" />
-            <span>Analytics</span>
+            <span>{t('analytics')}</span>
             {isActive('/dashboard/analytics') && (
               <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-600 dark:bg-blue-400 rounded-full" />
             )}

@@ -6,19 +6,22 @@ import { PriorityDistribution } from './charts/priority-distribution';
 import { CompletionTrend } from './charts/completion-trend';
 import { ProductivityMetrics } from './charts/productivity-metrics';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { useTranslations } from '@/lib/contexts/i18n-context';
 
 interface AnalyticsDashboardProps {
   tasks: any[];
 }
 
 export function AnalyticsDashboard({ tasks }: AnalyticsDashboardProps) {
+  const t = useTranslations('analytics');
+  
   return (
     <div className="space-y-4 sm:space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle className="text-xl sm:text-2xl font-bold">Analytics & Insights</CardTitle>
+          <CardTitle className="text-xl sm:text-2xl font-bold">{t('title')}</CardTitle>
           <CardDescription className="text-sm sm:text-base">
-            Track your productivity patterns and progress over time
+            {t('description')}
           </CardDescription>
         </CardHeader>
       </Card>

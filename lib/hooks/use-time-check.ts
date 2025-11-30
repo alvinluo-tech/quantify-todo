@@ -6,13 +6,13 @@ import { TimeService } from '@/lib/services/time-service';
 interface TimeCheckResult {
   showMorningPlanner: boolean;
   showDailyReview: boolean;
-  greeting: string;
+  greetingPeriod: 'morning' | 'afternoon' | 'evening';
 }
 
 export function useTimeCheck(): TimeCheckResult {
   const [showMorningPlanner, setShowMorningPlanner] = useState(false);
   const [showDailyReview, setShowDailyReview] = useState(false);
-  const [greeting, setGreeting] = useState('Hello');
+  const [greetingPeriod, setGreetingPeriod] = useState<'morning' | 'afternoon' | 'evening'>('morning');
   
   useEffect(() => {
     // 检查是否需要显示晨间计划器（只检查一次）
@@ -56,14 +56,14 @@ export function useTimeCheck(): TimeCheckResult {
   }, []);
   
   useEffect(() => {
-    // 设置问候语
-    setGreeting(TimeService.getGreeting());
+    // 设置问候语时段
+    setGreetingPeriod(TimeService.getGreetingPeriod());
   }, []);
   
   return {
     showMorningPlanner,
     showDailyReview,
-    greeting,
+    greetingPeriod,
   };
 }
 

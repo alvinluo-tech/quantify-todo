@@ -51,21 +51,35 @@ export class TimeService {
   }
   
   /**
-   * 获取当前时段问候语
+   * 获取根据时间的问候语时段
+   * 返回时段标识，由调用方处理国际化
    * 
    * ⚠️ 水合风险：服务器时间 != 客户端时间
    * 推荐：在使用此方法的组件上添加 suppressHydrationWarning
    * 或者确保组件是纯 Client Component
    */
-  static getGreeting(): string {
-    if (typeof window === 'undefined') return 'Hello'; // SSR 默认值
+  static getGreetingPeriod(): 'morning' | 'afternoon' | 'evening' {
+    if (typeof window === 'undefined') return 'morning'; // SSR 默认值
     
     const hour = new Date().getHours();
     
-    if (hour < 6) return 'Night Owl';
-    if (hour < 12) return 'Good Morning';
-    if (hour < 18) return 'Good Afternoon';
-    return 'Good Evening';
+    if (hour < 12) return 'morning';
+    if (hour < 18) return 'afternoon';
+    return 'evening';
+  }
+  
+  /**
+   * 获取根据时间的问候语（已废弃，请使用 getGreetingPeriod）
+   * @deprecated Use getGreetingPeriod instead for i18n support
+   */
+  static getGreeting(): string {
+    const period = this.getGreetingPeriod();
+    const greetings = {
+      morning: 'Good Morning',
+      afternoon: 'Good Afternoon',
+      evening: 'Good Evening'
+    };
+    return greetings[period];
   }
   
   /**

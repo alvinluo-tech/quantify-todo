@@ -3,12 +3,15 @@
 import { useMemo } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
+import { useTranslations } from '@/lib/contexts/i18n-context';
 
 interface ActivityHeatmapProps {
   tasks: any[];
 }
 
 export function ActivityHeatmap({ tasks }: ActivityHeatmapProps) {
+  const t = useTranslations('analytics');
+  
   const heatmapData = useMemo(() => {
     const last30Days = Array.from({ length: 30 }, (_, i) => {
       const date = new Date();
@@ -62,8 +65,8 @@ export function ActivityHeatmap({ tasks }: ActivityHeatmapProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Activity Heatmap</CardTitle>
-        <CardDescription>Task completion and time logged over the last 30 days</CardDescription>
+        <CardTitle>{t('activityHeatmap')}</CardTitle>
+        <CardDescription>{t('last30Days')}</CardDescription>
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={300}>
@@ -89,7 +92,7 @@ export function ActivityHeatmap({ tasks }: ActivityHeatmapProps) {
                   return (
                     <div className="rounded-lg border border-gray-200 bg-white p-3 shadow-xl dark:bg-gray-900 dark:border-gray-700">
                       <p className="font-semibold text-gray-900 dark:text-gray-50 mb-1">{data.date}</p>
-                      <p className="text-sm text-gray-600 dark:text-gray-400">Completed: {data.completedTasks} tasks</p>
+                      <p className="text-sm text-gray-600 dark:text-gray-400">{t('completed')}: {data.completedTasks} tasks</p>
                       <p className="text-sm text-gray-600 dark:text-gray-400">Time: {data.hoursLogged}h logged</p>
                     </div>
                   );

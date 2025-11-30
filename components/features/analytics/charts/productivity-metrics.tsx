@@ -3,12 +3,15 @@
 import { useMemo } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Clock, Zap, Target, TrendingUp } from 'lucide-react';
+import { useTranslations } from '@/lib/contexts/i18n-context';
 
 interface ProductivityMetricsProps {
   tasks: any[];
 }
 
 export function ProductivityMetrics({ tasks }: ProductivityMetricsProps) {
+  const t = useTranslations('analytics');
+  
   const metrics = useMemo(() => {
     const completedTasks = tasks.filter(t => t.status === 'done');
     const inProgressTasks = tasks.filter(t => t.status === 'in-progress');
@@ -53,8 +56,8 @@ export function ProductivityMetrics({ tasks }: ProductivityMetricsProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Productivity Metrics</CardTitle>
-        <CardDescription>Key performance indicators for your task management</CardDescription>
+        <CardTitle>{t('title')}</CardTitle>
+        <CardDescription>{t('description')}</CardDescription>
       </CardHeader>
       <CardContent>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
@@ -69,7 +72,7 @@ export function ProductivityMetrics({ tasks }: ProductivityMetricsProps) {
               {metrics.completionRate}%
             </div>
             <div className="text-xs font-medium text-gray-600 dark:text-gray-400">
-              Completion Rate
+              {t('completionRate')}
             </div>
           </div>
           
@@ -77,14 +80,14 @@ export function ProductivityMetrics({ tasks }: ProductivityMetricsProps) {
             <div className="flex items-center justify-between mb-2 sm:mb-3">
               <TrendingUp className="text-green-600 dark:text-green-400" size={20} />
               <div className="text-[10px] sm:text-xs font-semibold text-green-600 dark:text-green-400 bg-green-100 dark:bg-green-900/50 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded">
-                7 Days
+                7 {t('days')}
               </div>
             </div>
             <div className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-gray-50 mb-1">
               {metrics.completedThisWeek}
             </div>
             <div className="text-xs font-medium text-gray-600 dark:text-gray-400">
-              Completed This Week
+              {t('completedThisWeek')}
             </div>
           </div>
           
@@ -99,7 +102,7 @@ export function ProductivityMetrics({ tasks }: ProductivityMetricsProps) {
               {metrics.avgCompletionTime}
             </div>
             <div className="text-xs font-medium text-gray-600 dark:text-gray-400">
-              Days to Complete
+              {t('avgCompletionTime')}
             </div>
           </div>
           
@@ -114,7 +117,7 @@ export function ProductivityMetrics({ tasks }: ProductivityMetricsProps) {
               {metrics.totalTimeLogged}h
             </div>
             <div className="text-xs font-medium text-gray-600 dark:text-gray-400">
-              Time Logged
+              {t('totalTimeLogged')}
             </div>
           </div>
         </div>
@@ -123,10 +126,10 @@ export function ProductivityMetrics({ tasks }: ProductivityMetricsProps) {
           <div className="flex items-center justify-between">
             <div>
               <div className="text-sm sm:text-base font-semibold text-gray-700 dark:text-gray-300">
-                Active Tasks in Progress
+                {t('activeInProgress')}
               </div>
               <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                Tasks currently being worked on
+                {t('description')}
               </div>
             </div>
             <div className="text-3xl sm:text-4xl font-extrabold text-blue-600 dark:text-blue-400">

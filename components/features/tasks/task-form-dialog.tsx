@@ -17,6 +17,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useTranslations } from '@/lib/contexts/i18n-context';
 
 interface TaskFormDialogProps {
   task?: Task;
@@ -29,6 +30,7 @@ export function TaskFormDialog({ task, parentId, open, onClose }: TaskFormDialog
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
+  const t = useTranslations('taskForm');
   
   const [formData, setFormData] = useState<TaskFormData>({
     title: task?.title || '',
@@ -96,40 +98,40 @@ export function TaskFormDialog({ task, parentId, open, onClose }: TaskFormDialog
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent className="max-w-[95vw] sm:max-w-xl lg:max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="text-lg sm:text-xl">{task ? 'Edit Task' : 'Create New Task'}</DialogTitle>
+          <DialogTitle className="text-lg sm:text-xl">{task ? t('editTask') : t('createNewTask')}</DialogTitle>
           <DialogDescription>
-            {parentId ? 'Add a subtask to break down this project.' : 'Add a new task to your list.'}
+            {parentId ? t('addSubtask') : t('addNewTask')}
           </DialogDescription>
         </DialogHeader>
         
         <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4">
           {/* Title */}
           <div className="space-y-2">
-            <Label htmlFor="title">Title *</Label>
+            <Label htmlFor="title">{t('title')} *</Label>
             <Input
               id="title"
               value={formData.title}
               onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-              placeholder="What needs to be done?"
+              placeholder={t('titlePlaceholder')}
               required
             />
           </div>
           
           {/* Description */}
           <div className="space-y-2">
-            <Label htmlFor="description">Description</Label>
+            <Label htmlFor="description">{t('description')}</Label>
             <Textarea
               id="description"
               value={formData.description}
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-              placeholder="Add more details (supports Markdown)..."
+              placeholder={t('descriptionPlaceholder')}
               rows={3}
             />
           </div>
           
           {/* Priority */}
           <div className="space-y-2">
-            <Label htmlFor="priority">Priority</Label>
+            <Label htmlFor="priority">{t('priority')}</Label>
             <Select
               value={(formData.priority || 1).toString()}
               onValueChange={(value) => setFormData({ ...formData, priority: parseInt(value) })}
@@ -138,10 +140,10 @@ export function TaskFormDialog({ task, parentId, open, onClose }: TaskFormDialog
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="1">P1: Low</SelectItem>
-                <SelectItem value="2">P2: Medium</SelectItem>
-                <SelectItem value="3">P3: High</SelectItem>
-                <SelectItem value="4">P4: Urgent</SelectItem>
+                <SelectItem value="1">P1: {t('low')}</SelectItem>
+                <SelectItem value="2">P2: {t('medium')}</SelectItem>
+                <SelectItem value="3">P3: {t('high')}</SelectItem>
+                <SelectItem value="4">P4: {t('urgent')}</SelectItem>
                 <SelectItem value="5">P5: Critical</SelectItem>
               </SelectContent>
             </Select>
@@ -150,17 +152,17 @@ export function TaskFormDialog({ task, parentId, open, onClose }: TaskFormDialog
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             {/* Energy Level */}
             <div className="space-y-2">
-              <Label htmlFor="energy">Energy Level</Label>
+              <Label htmlFor="energy">{t('energyLevel')}</Label>
               <Select
                 value={formData.energy_level || ''}
                 onValueChange={(value) => setFormData({ ...formData, energy_level: value || null })}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Select..." />
+                  <SelectValue placeholder={t('none')} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="high_focus">High Focus</SelectItem>
-                  <SelectItem value="low_energy">Low Energy</SelectItem>
+                  <SelectItem value="high_focus">{t('highFocus')}</SelectItem>
+                  <SelectItem value="low_energy">{t('lowEnergy')}</SelectItem>
                   <SelectItem value="quick_win">Quick Win</SelectItem>
                 </SelectContent>
               </Select>
@@ -168,7 +170,7 @@ export function TaskFormDialog({ task, parentId, open, onClose }: TaskFormDialog
             
             {/* Estimated Time */}
             <div className="space-y-2">
-              <Label htmlFor="time">Est. Time (minutes)</Label>
+              <Label htmlFor="time">{t('estTime')}</Label>
               <Input
                 id="time"
                 type="number"
@@ -184,7 +186,7 @@ export function TaskFormDialog({ task, parentId, open, onClose }: TaskFormDialog
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             {/* Start Date */}
             <div className="space-y-2">
-              <Label htmlFor="start_date">Start Date</Label>
+              <Label htmlFor="start_date">{t('startDate')}</Label>
               <Input
                 id="start_date"
                 type="datetime-local"
@@ -195,7 +197,7 @@ export function TaskFormDialog({ task, parentId, open, onClose }: TaskFormDialog
             
             {/* Deadline */}
             <div className="space-y-2">
-              <Label htmlFor="deadline">Deadline</Label>
+              <Label htmlFor="deadline">{t('deadline')}</Label>
               <Input
                 id="deadline"
                 type="datetime-local"
@@ -213,10 +215,10 @@ export function TaskFormDialog({ task, parentId, open, onClose }: TaskFormDialog
           
           <DialogFooter>
             <Button type="button" variant="outline" onClick={onClose}>
-              Cancel
+              {t('cancel')}
             </Button>
             <Button type="submit" disabled={isPending || !formData.title}>
-              {isPending ? 'Saving...' : task ? 'Update Task' : 'Create Task'}
+              {isPending ? t('saveTask') + '...' : t('saveTask')}
             </Button>
           </DialogFooter>
         </form>

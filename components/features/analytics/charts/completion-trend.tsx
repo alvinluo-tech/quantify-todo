@@ -3,12 +3,15 @@
 import { useMemo } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
+import { useTranslations } from '@/lib/contexts/i18n-context';
 
 interface CompletionTrendProps {
   tasks: any[];
 }
 
 export function CompletionTrend({ tasks }: CompletionTrendProps) {
+  const t = useTranslations('analytics');
+  
   const trendData = useMemo(() => {
     const last14Days = Array.from({ length: 14 }, (_, i) => {
       const date = new Date();
@@ -50,14 +53,14 @@ export function CompletionTrend({ tasks }: CompletionTrendProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>14-Day Completion Trend</CardTitle>
-        <CardDescription>Daily task creation vs completion comparison</CardDescription>
+        <CardTitle>{t('completionTrend')}</CardTitle>
+        <CardDescription>{t('last14Days')}</CardDescription>
       </CardHeader>
       <CardContent>
         <div className="grid grid-cols-2 gap-3 sm:gap-4 mb-4 sm:mb-6">
           <div className="p-4 rounded-lg bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-800">
             <div className="text-xs sm:text-sm font-medium text-green-700 dark:text-green-300 mb-1">
-              Avg. Completed/Day
+              {t('avgCompletedPerDay')}
             </div>
             <div className="text-2xl sm:text-3xl font-bold text-green-600 dark:text-green-400">
               {avgCompleted}
@@ -65,7 +68,7 @@ export function CompletionTrend({ tasks }: CompletionTrendProps) {
           </div>
           <div className="p-4 rounded-lg bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800">
             <div className="text-xs sm:text-sm font-medium text-blue-700 dark:text-blue-300 mb-1">
-              Avg. Created/Day
+              {t('avgCreatedPerDay')}
             </div>
             <div className="text-2xl sm:text-3xl font-bold text-blue-600 dark:text-blue-400">
               {avgCreated}
@@ -94,7 +97,7 @@ export function CompletionTrend({ tasks }: CompletionTrendProps) {
                         {payload[0].payload.date}
                       </p>
                       <p className="text-sm text-green-600 dark:text-green-400">
-                        Completed: {payload[0].value}
+                        {t('completed')}: {payload[0].value}
                       </p>
                       <p className="text-sm text-blue-600 dark:text-blue-400">
                         Created: {payload[1].value}
@@ -116,7 +119,7 @@ export function CompletionTrend({ tasks }: CompletionTrendProps) {
               strokeWidth={3}
               dot={{ fill: '#34d399', r: 4 }}
               activeDot={{ r: 6 }}
-              name="Completed"
+              name={t('completed')}
             />
             <Line 
               type="monotone" 

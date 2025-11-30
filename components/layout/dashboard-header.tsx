@@ -9,12 +9,24 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { LogOut, Calendar, Moon, ListOrdered, Sunset } from 'lucide-react';
 import { useTimeCheck } from '@/lib/hooks/use-time-check';
 import { useUIStore } from '@/lib/store/ui-store';
+import { useTranslations, useI18n } from '@/lib/contexts/i18n-context';
 
 export function DashboardHeader() {
   const user = useUser();
   const router = useRouter();
-  const { greeting } = useTimeCheck();
+  const { greetingPeriod } = useTimeCheck();
   const { openModal } = useUIStore();
+  const { locale } = useI18n();
+  const t = useTranslations('header');
+  
+  const getGreeting = () => {
+    const greetings = {
+      morning: t('goodMorning'),
+      afternoon: t('goodAfternoon'),
+      evening: t('goodEvening')
+    };
+    return greetings[greetingPeriod];
+  };
   
   const handleLogout = async () => {
     const supabase = createClient();
@@ -33,9 +45,9 @@ export function DashboardHeader() {
       <div className="container mx-auto px-3 sm:px-4 py-3 sm:py-4">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-lg sm:text-xl lg:text-2xl font-bold tracking-tight bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Quantified Self</h1>
+            <h1 className="text-lg sm:text-xl lg:text-2xl font-bold tracking-tight bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">{t('appName')}</h1>
             <p className="text-xs sm:text-sm font-medium text-gray-500 dark:text-gray-400 mt-0.5" suppressHydrationWarning>
-              {greeting}, {user?.email?.split('@')[0]}
+              {getGreeting()}, {user?.email?.split('@')[0]}
             </p>
           </div>
           
@@ -46,7 +58,7 @@ export function DashboardHeader() {
                 variant="ghost"
                 size="sm"
                 onClick={() => openModal('morningPlanner')}
-                title="晨间计划"
+                title={t('morningPlanner')}
                 className="h-8 w-8 sm:h-9 sm:w-9 p-0"
               >
                 <ListOrdered size={18} />
@@ -55,7 +67,7 @@ export function DashboardHeader() {
                 variant="ghost"
                 size="sm"
                 onClick={() => openModal('dailyReview')}
-                title="每日回顾"
+                title={t('dailyReview')}
                 className="h-8 w-8 sm:h-9 sm:w-9 p-0"
               >
                 <Sunset size={18} />
@@ -70,12 +82,12 @@ export function DashboardHeader() {
                 variant="ghost"
                 size="sm"
                 onClick={handleLogout}
-                title="登出"
+                title={t('logout')}
                 className="h-8 w-8 sm:h-9 sm:w-9 p-0"
               >
                 <LogOut size={16} className="sm:w-[18px] sm:h-[18px]" />
               </Button>
-              <Link href="/dashboard/profile" title="个人中心">
+              <Link href="/dashboard/profile" title={t('profile')}>
                 <Avatar className="h-8 w-8 sm:h-9 sm:w-9 cursor-pointer ring-2 ring-transparent hover:ring-blue-500 transition-all">
                   <AvatarImage src={user?.user_metadata?.avatar_url} />
                   <AvatarFallback className="bg-gradient-to-br from-blue-500 to-indigo-600 text-white text-sm font-semibold">

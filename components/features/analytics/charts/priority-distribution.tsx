@@ -3,15 +3,19 @@
 import { useMemo } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
+import { useTranslations } from '@/lib/contexts/i18n-context';
 
 interface PriorityDistributionProps {
   tasks: any[];
 }
 
-const PRIORITY_LABELS = ['Low', 'Medium', 'High', 'Urgent'];
 const PRIORITY_COLORS = ['#e5e7eb', '#93c5fd', '#fb923c', '#f87171'];
 
 export function PriorityDistribution({ tasks }: PriorityDistributionProps) {
+  const t = useTranslations('analytics');
+  
+  const PRIORITY_LABELS = [t('low'), t('medium'), t('high'), t('urgent')];
+  
   const priorityData = useMemo(() => {
     const counts = [0, 0, 0, 0];
     const completed = [0, 0, 0, 0];
@@ -37,8 +41,8 @@ export function PriorityDistribution({ tasks }: PriorityDistributionProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Priority Distribution</CardTitle>
-        <CardDescription>Task breakdown by priority level and completion status</CardDescription>
+        <CardTitle>{t('priorityDistribution')}</CardTitle>
+        <CardDescription>{t('priorityBreakdown')}</CardDescription>
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={300}>
@@ -61,10 +65,10 @@ export function PriorityDistribution({ tasks }: PriorityDistributionProps) {
                     <div className="rounded-lg border border-gray-200 bg-white p-3 shadow-xl dark:bg-gray-900 dark:border-gray-700">
                       <p className="font-semibold text-gray-900 dark:text-gray-50 mb-2">{data.priority}</p>
                       <p className="text-sm text-gray-600 dark:text-gray-400">Total: {data.total} tasks</p>
-                      <p className="text-sm text-green-600 dark:text-green-400">Completed: {data.completed}</p>
-                      <p className="text-sm text-blue-600 dark:text-blue-400">Pending: {data.pending}</p>
+                      <p className="text-sm text-green-600 dark:text-green-400">{t('completed')}: {data.completed}</p>
+                      <p className="text-sm text-blue-600 dark:text-blue-400">{t('pending')}: {data.pending}</p>
                       <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 mt-1">
-                        Completion: {data.completionRate}%
+                        {t('completionRate2')}: {data.completionRate}%
                       </p>
                     </div>
                   );
