@@ -1,5 +1,6 @@
 import { createClient } from '@/lib/supabase/server';
 import { NextResponse } from 'next/server';
+import { trackSession } from '@/lib/actions/session-actions';
 
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
@@ -11,6 +12,14 @@ export async function GET(request: Request) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     
     if (!error) {
+      // Track session immediately after successful login
+      try {
+        await trackSession();
+      } catch (err) {
+        console.error('Failed to track session on login:', err);
+        // Don't block the redirect if session tracking fails
+      }
+      
       return NextResponse.redirect(`${origin}${next}`);
     }
   }

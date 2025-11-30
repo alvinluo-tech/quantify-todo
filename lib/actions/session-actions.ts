@@ -63,35 +63,55 @@ export async function trackSession() {
   const browser = getBrowser(userAgent);
   const os = getOS(userAgent);
 
-  // Check if session already exists
+  // Generate a unique session identifier combining multiple factors
+  // This ensures different browsers/devices get different session records
+  const sessionFingerprint = `${deviceType}_${browser}_${os}_${userAgent.substring(0, 100)}`;
+  
+  // Check if session already exists for this exact device/browser/UA combination
   const { data: existingSession } = await supabase
     .from('user_sessions')
-    .select('id')
-    .eq('session_id', session.access_token.substring(0, 50))
-    .single();
+    .select('id, session_id')
+    .eq('user_id', user.id)
+    .eq('device_type', deviceType)
+    .eq('browser', browser)
+    .eq('os', os)
+    .eq('ip_address', ipAddress)
+    .maybeSingle();
 
-  if (existingSession) {
-    // Update last active time
-    await supabase
-      .from('user_sessions')
-      .update({ last_active: new Date().toISOString() })
-      .eq('id', existingSession.id);
-    
-    return { success: true };
-  }
+  const currentSessionId = `${user.id.substring(0, 8)}_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
 
-  // Mark all other sessions as not current
+  // Always mark all other sessions as not current first
   await supabase
     .from('user_sessions')
     .update({ is_current: false })
     .eq('user_id', user.id);
 
-  // Create new session record
+  if (existingSession) {
+    // Update existing session - keep the same session_id to avoid unique constraint
+    const { error: updateError } = await supabase
+      .from('user_sessions')
+      .update({ 
+        last_active: new Date().toISOString(),
+        user_agent: userAgent, // Update UA in case of browser updates
+        is_current: true,
+        expires_at: new Date(session.expires_at! * 1000).toISOString(),
+      })
+      .eq('id', existingSession.id);
+    
+    if (updateError) {
+      console.error('Error updating session:', updateError);
+      return { success: false, error: updateError.message };
+    }
+    
+    return { success: true, updated: true };
+  }
+
+  // Create new session record with unique session_id
   const { error } = await supabase
     .from('user_sessions')
     .insert({
       user_id: user.id,
-      session_id: session.access_token.substring(0, 50), // Store first 50 chars as identifier
+      session_id: currentSessionId, // Use generated unique ID instead of access_token
       ip_address: ipAddress,
       user_agent: userAgent,
       device_type: deviceType,
@@ -107,7 +127,7 @@ export async function trackSession() {
     return { success: false, error: error.message };
   }
 
-  return { success: true };
+  return { success: true, created: true };
 }
 
 export async function revokeSession(sessionId: string) {
@@ -179,11 +199,12 @@ function getDeviceType(userAgent: string): string {
 }
 
 function getBrowser(userAgent: string): string {
-  if (/edg/i.test(userAgent)) return 'Edge';
+  // Check for Edge first (before Chrome, since Edge contains 'chrome' in UA)
+  if (/edg\//i.test(userAgent)) return 'Edge';
+  if (/opr\//i.test(userAgent) || /opera/i.test(userAgent)) return 'Opera';
   if (/chrome/i.test(userAgent)) return 'Chrome';
   if (/firefox/i.test(userAgent)) return 'Firefox';
-  if (/safari/i.test(userAgent)) return 'Safari';
-  if (/opera/i.test(userAgent)) return 'Opera';
+  if (/safari/i.test(userAgent) && !/chrome/i.test(userAgent)) return 'Safari';
   return 'Unknown';
 }
 

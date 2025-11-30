@@ -104,6 +104,14 @@ export function SessionsManager() {
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
+        {/* 说明提示 */}
+        <div className="p-3 rounded-lg bg-blue-50 dark:bg-blue-950 border border-blue-200 dark:border-blue-800 text-sm text-blue-800 dark:text-blue-200">
+          <p className="flex items-start gap-2">
+            <span className="mt-0.5">ℹ️</span>
+            <span>{t('note')}</span>
+          </p>
+        </div>
+
         {message && (
           <div className="p-3 rounded-lg bg-muted text-sm">
             {message}

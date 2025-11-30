@@ -19,6 +19,7 @@ import { useTranslations, useI18n } from '@/lib/contexts/i18n-context';
 import { LanguageSwitcher } from '@/components/features/language-switcher';
 import { SessionsManager } from './sessions-manager';
 import { DataExporter } from './data-exporter';
+import { EmailTester } from './email-tester';
 import { 
   updateUserPreferences, 
   updateDisplayName, 
@@ -279,32 +280,34 @@ export function ProfileClient({ user, initialPreferences }: ProfileClientProps) 
       
       {/* 设置选项卡 */}
       <Tabs defaultValue="profile" className="space-y-6">
-        <TabsList className="grid w-full grid-cols-3 sm:grid-cols-6 bg-gray-100 dark:bg-gray-800">
-          <TabsTrigger value="profile" className="flex items-center gap-2">
-            <UserIcon size={16} />
-            <span className="hidden sm:inline">{t('personalInfo')}</span>
-          </TabsTrigger>
-          <TabsTrigger value="notifications" className="flex items-center gap-2">
-            <Bell size={16} />
-            <span className="hidden sm:inline">{t('notifications')}</span>
-          </TabsTrigger>
-          <TabsTrigger value="preferences" className="flex items-center gap-2">
-            <Palette size={16} />
-            <span className="hidden sm:inline">{t('preferences')}</span>
-          </TabsTrigger>
-          <TabsTrigger value="time" className="flex items-center gap-2">
-            <Clock size={16} />
-            <span className="hidden sm:inline">{t('timeSettings')}</span>
-          </TabsTrigger>
-          <TabsTrigger value="security" className="flex items-center gap-2">
-            <Shield size={16} />
-            <span className="hidden sm:inline">{t('security')}</span>
-          </TabsTrigger>
-          <TabsTrigger value="data" className="flex items-center gap-2">
-            <Download size={16} />
-            <span className="hidden sm:inline">{t('exportData')}</span>
-          </TabsTrigger>
-        </TabsList>
+        <div className="w-full overflow-x-auto -mx-3 sm:mx-0">
+          <TabsList className="inline-flex w-auto min-w-full px-3 sm:px-0 sm:w-full sm:grid sm:grid-cols-6 bg-gray-100 dark:bg-gray-800 gap-1 p-1">
+            <TabsTrigger value="profile" className="flex items-center gap-2 whitespace-nowrap px-3 sm:px-4">
+              <UserIcon size={16} />
+              <span className="text-sm">{t('personalInfo')}</span>
+            </TabsTrigger>
+            <TabsTrigger value="notifications" className="flex items-center gap-2 whitespace-nowrap px-3 sm:px-4">
+              <Bell size={16} />
+              <span className="text-sm">{t('notifications')}</span>
+            </TabsTrigger>
+            <TabsTrigger value="preferences" className="flex items-center gap-2 whitespace-nowrap px-3 sm:px-4">
+              <Palette size={16} />
+              <span className="text-sm">{t('preferences')}</span>
+            </TabsTrigger>
+            <TabsTrigger value="time" className="flex items-center gap-2 whitespace-nowrap px-3 sm:px-4">
+              <Clock size={16} />
+              <span className="text-sm">{t('timeSettings')}</span>
+            </TabsTrigger>
+            <TabsTrigger value="security" className="flex items-center gap-2 whitespace-nowrap px-3 sm:px-4">
+              <Shield size={16} />
+              <span className="text-sm">{t('security')}</span>
+            </TabsTrigger>
+            <TabsTrigger value="data" className="flex items-center gap-2 whitespace-nowrap px-3 sm:px-4">
+              <Download size={16} />
+              <span className="text-sm">{t('exportData')}</span>
+            </TabsTrigger>
+          </TabsList>
+        </div>
         
         {/* 个人信息标签页 */}
         <TabsContent value="profile" className="space-y-6">
@@ -613,6 +616,10 @@ export function ProfileClient({ user, initialPreferences }: ProfileClientProps) 
               <Separator />
               
               <SessionsManager />
+              
+              <Separator />
+              
+              <EmailTester />
               
               <Separator />
               
